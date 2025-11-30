@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coin Clippers: Medieval Realm</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+        { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+    </script>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="menu" class="screen">
+        <h1>Coin Clippers</h1>
+        <button id="enter-realm-btn">Enter Realm</button>
+        <br>
+        <!-- <button onclick="quit()">Retreat</button> -->
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="screen hidden">
+        <h2>Character Setup</h2>
+        <input id="username" placeholder="Hero Name" value="Sir Player">
+        <br>
+        <select id="shape">
+            <option value="cube">Knight (Cube)</option>
+            <option value="sphere">Mage (Sphere)</option>
+            <option value="cylinder">Rogue (Cylinder)</option>
+        </select>
+        <br>
+        <select id="map">
+            <option value="flat">Dungeon Floor</option>
+            <option value="hills">Highland Ruins</option>
+        </select>
+        <br>
+        <label for="latency" style="color:white; display:block; margin-top:10px;">Artificial Latency: <span id="latVal">200</span>ms</label>
+        <input type="range" id="latency" min="0" max="500" value="200" step="10" oninput="document.getElementById('latVal').innerText=this.value">
+        <br><br>
+        <button id="find-match-btn">Find Match</button>
+        <button id="back-btn">Back</button>
+    </div>
+
+    <!-- Lobby -->
+    <div id="lobby" class="screen hidden">
+        <h2>Tavern (Lobby)</h2>
+        <div id="players">Waiting for adventurers...</div>
+        <div id="countdown"></div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over" class="screen hidden">
+        <h2>Battle Ended!</h2>
+        <div id="scoreboard">
+            <!-- Scores injected here -->
+        </div>
+        <br>
+        <button id="return-menu-btn">Return to Menu</button>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game" class="hidden">
+        <div id="ui">
+            <div><span>Gold:</span> <span id="score">0</span></div>
+            <div><span>Time:</span> <span id="timer">00:00</span></div>
+            <div id="powerup-indicator" style="display: none;"><span>Power-up:</span> <span id="powerup-type">None</span></div>
+            <div id="fps-container" style="font-size: 0.8rem; opacity: 0.8;">FPS: <span id="fps">60</span></div>
+        </div>
+        <button id="daynight-btn" style="position:absolute; top:10px; right:120px; padding:5px 10px; background:#2196F3; font-size:0.8rem;">🌙 Night</button>
+        <button id="quit-btn" style="position:absolute; top:10px; right:10px; padding:5px 10px; background:#d32f2f; font-size:0.8rem;">Quit</button>
+
+
+    </div>
+
+    <script type="module" src="js/network.js"></script>
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>

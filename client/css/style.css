@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'MedievalSharp', cursive;
+    background-color: #050505;
+    color: #d4af37; /* Gold */
+    user-select: none;
+}
+
+/* Common Button Styles */
+button {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.2rem;
+    color: #3e2723;
+    background: #d7ccc8;
+    border: 3px solid #5d4037;
+    border-radius: 5px;
+    padding: 10px 25px;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px #a1887f, 0 5px 10px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: #efebe9;
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 10px #a1887f, 0 7px 15px rgba(0,0,0,0.6);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 0 15px #5d4037;
+}
+
+/* Containers (Menu, Settings, Lobby, Game Over) */
+.screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.5" fill="%233e2723"/></svg>'), #3e2723; /* Faux wood/parchment texture base */
+    background-blend-mode: overlay;
+    padding: 40px;
+    border: 5px groove #8d6e63;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.5);
+    min-width: 300px;
+    color: #efebe9;
+    z-index: 200;
+}
+
+h1, h2 {
+    color: #ffcc80;
+    text-shadow: 2px 2px 0 #000, 0 0 10px #e65100;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* Inputs */
+input, select {
+    font-family: 'MedievalSharp', cursive;
+    background: #efebe9;
+    border: 2px solid #5d4037;
+    padding: 8px;
+    font-size: 1rem;
+    color: #3e2723;
+    margin: 10px 0;
+    width: 80%;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* HUD */
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 15px;
+    background: rgba(30, 20, 10, 0.85);
+    border: 2px solid #8d6e63;
+    border-radius: 8px;
+    color: #ffcc80;
+    font-size: 1.5rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+#ui div {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#score { color: #ffd700; }
+#timer { color: #ffab91; }
+
+/* Powerup Tray */
+#powerup-tray {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+.powerup-slot {
+    background: rgba(0, 0, 0, 0.7);
+    border: 3px solid #d4af37;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 0 20px #d4af37;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#powerup-speed {
+    border-color: #00E676;
+    box-shadow: 0 0 20px #00E676;
+}
+
+#powerup-magnet {
+    border-color: #FF1744;
+    box-shadow: 0 0 20px #FF1744;
+}
+
+/* Lobby specific */
+#players {
+    margin: 20px 0;
+    text-align: left;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#countdown {
+    font-size: 2rem;
+    color: #ff5252;
+    font-weight: bold;
+    margin-top: 20px;
+    text-shadow: 1px 1px 5px black;
+}
+
+/* Scoreboard */
+#scoreboard {
+    text-align: left;
+    margin: 20px auto;
+    width: 80%;
+}
+
+#scoreboard div {
+    padding: 10px;
+    border-bottom: 1px solid #5d4037;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+}
+
+#scoreboard div:last-child {
+    border-bottom: none;
+}
+
+.winner {
+    color: #ffd700 !important;
+    font-weight: bold;
+    text-shadow: 0 0 5px gold;
+}
+
+.hidden {
+    display: none !important;
+}
